@@ -1,111 +1,80 @@
-# Pocket Self-Bookkeeper — Latvia Phase 1 Demo
+# Pocket Self-Bookkeeper
 
-A mobile-first static product demo for freelancers, self-employed people, and micro-business operators in Latvia.
+A Latvia-first product prototype that helps freelancers and self-employed people answer one operational question:
 
-The demo answers the core product question:
+> How much should I reserve, and how much is safe to spend?
 
-> How much money should I reserve, and how much is safe to spend?
+[Open the Phase 1 demo](https://romanmamrukov.github.io/pocket-self-bookkeeper/) · [Review the test checklist](./docs/TESTING.md)
 
-## Included in Phase 1
+## Product focus
 
-- Latvian-language mobile-first dashboard
-- Manual income and expense entry
-- Deductible expense flag
-- Simplified configurable tax-reserve estimate
-- Quarterly reserve overview
-- Indicative deadline list
-- Browser-based persistence using `localStorage`
-- Demo dataset
-- Search and transaction filtering
-- CSV export
-- JSON backup and restore
-- Zero backend dependencies
-- GitHub Pages deployment workflow
+The project is not positioned as accounting software and does not replace VID guidance or a qualified accountant. It is a focused cash-separation and record-keeping workflow designed to reduce uncertainty between income received, deductible expenses, and an indicative tax reserve.
 
-## Explicitly not included
+## Phase 1 capability
 
-- User accounts or authentication
-- Cloud database
-- Receipt OCR
-- Bank or payment-provider integrations
-- VID EDS integration
-- VAT calculations
-- Invoice generation
-- Legally validated tax calculation
-- Encryption of locally stored browser data
-- Multi-device synchronization
+- Latvian-language mobile-first dashboard;
+- manual income and expense entry;
+- deductible expense flag;
+- configurable indicative reserve calculation;
+- quarterly reserve overview;
+- deadline list;
+- search and transaction filtering;
+- CSV export;
+- JSON backup and restore;
+- browser persistence with no backend dependency;
+- demonstration dataset.
+
+## Status and risk boundary
+
+**Status:** Phase 1 product demo.
+
+The calculation in `src/tax-engine.js` is deliberately isolated and has not been legally or professionally validated. It must not be used for filing returns or making financial decisions without verification.
+
+The current version also has no authentication, encryption, cloud backup, multi-device sync, OCR, bank integration, VAT engine, invoice generation, or VID EDS integration.
 
 ## Run locally
 
-### Simplest method: Python
+Serve the repository over HTTP; JavaScript modules will not work reliably through a direct `file://` URL.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/pocket-self-bookkeeper.git
-cd pocket-self-bookkeeper
 python -m http.server 8080
 ```
 
-Open:
+Open `http://localhost:8080`.
 
-```text
-http://localhost:8080
-```
+## Product validation priorities
 
-On Windows, use `py -m http.server 8080` if `python` is not recognized.
+Before expanding the feature set, validate:
 
-### Node.js alternative
-
-```bash
-npx serve .
-```
-
-Do not open `index.html` directly with a `file://` URL. The application uses JavaScript modules and should be served over HTTP.
-
-## Deploy to GitHub Pages
-
-1. Create a GitHub repository.
-2. Copy this project into the repository root.
-3. Commit and push to the `main` branch.
-4. Open **Settings → Pages**.
-5. Under **Build and deployment**, select **GitHub Actions**.
-6. The included `.github/workflows/pages.yml` workflow will deploy the site.
-7. The URL will normally be:
-
-```text
-https://YOUR_USERNAME.github.io/REPOSITORY_NAME/
-```
-
-All asset URLs are relative, so the demo works from a GitHub Pages project subdirectory.
-
-## Suggested repository commands
-
-```bash
-git init
-git add .
-git commit -m "feat: add Latvia Phase 1 bookkeeping demo"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/pocket-self-bookkeeper.git
-git push -u origin main
-```
-
-## Test checklist
-
-See [`docs/TESTING.md`](docs/TESTING.md).
-
-## Tax calculation warning
-
-The implementation in `src/tax-engine.js` is a product-demo estimator. It is deliberately isolated so it can later be replaced with a versioned and professionally validated Latvia rules engine.
-
-Do not use the calculated values for filing tax returns or making financial decisions without verification by VID guidance and a qualified Latvian tax professional.
+1. whether users understand the reserve and safe-to-spend distinction;
+2. whether manual entry remains useful after two weeks;
+3. which export an accountant actually needs;
+4. which deadlines cause the most risk or anxiety;
+5. whether users will pay for verified rules, backups, and reminders.
 
 ## Recommended Phase 2 architecture
 
-- Frontend: React/Next.js PWA
-- API: NestJS or Next.js API
-- Database: PostgreSQL
-- Authentication: managed identity provider
-- Storage: S3-compatible object storage
-- Rules: versioned Latvia tax engine with effective dates and test fixtures
-- Audit: immutable calculation snapshots
-- OCR: asynchronous receipt-processing pipeline
-- Deployment: Docker and managed cloud platform
+- React or Next.js PWA
+- PostgreSQL with managed authentication
+- versioned Latvia rules with effective dates and reviewed test fixtures
+- immutable calculation snapshots
+- encrypted transport and controlled storage
+- accountant-oriented export
+- asynchronous receipt processing only after the core workflow is validated
+
+## Production gates
+
+- validate every rule and example with a Latvian tax professional;
+- store rule versions and effective dates;
+- add automated tests for threshold and boundary cases;
+- create backup, restore, retention, and deletion policies;
+- complete privacy and security review before storing financial records;
+- publish limitations beside every indicative result.
+
+## Security
+
+Do not enter real financial or identifying data into the public demo. See [`SECURITY.md`](./SECURITY.md) for reporting guidance.
+
+## Licence
+
+No open-source licence is currently declared. The source is public for evaluation only.
